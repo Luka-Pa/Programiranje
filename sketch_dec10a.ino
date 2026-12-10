@@ -4,10 +4,12 @@
 #define tipkalo1 2
 #define tipkalo2 3
 
-bool stanjetizbor;
-bool stanjetreset;
-bool zadnjestanjetipkala;
-byte rezimRada = 0;
+bool stanjeTipkalo1;
+bool stanjeTipkalo2;
+
+unsigned int vrijeme1 = 150;
+unsigned int vrijeme2 = 200;
+
 
 void setup() {
   Serial.begin(9600);
@@ -23,51 +25,30 @@ void setup() {
   digitalWrite(zelenaLED, LOW);
 }
 void loop(){
-  stanjetizbor=digitalRead(tipkalo1);
-  stanjetreset=digitalRead(tipkalo2);
+  stanjeTipkalo1 = digitalRead(tipkalo1);
+  stanjeTipkalo2 = digitalRead(tipkalo2);
 
-  if(stanjetreset==LOW){
-    rezimRada=0;
-  }
-  if(stanjetizbor == LOW && zadnjestanjetipkala == HIGH){
-    rezimRada = (rezimRada + 1) % 4;
-    delay(50);
-  
-  }
-  stanjetizbor = zadnjestanjetipkala;
-  Serial.print("Rezim rada:"); Serial.println(rezimRada);
+  if(stanjeTipkalo1 == LOW) {
+     for (byte pin = 10; pin <= 12; pin++) {
+      Serial.print("Smjer naprijed | Aktivni pin:");
+      Serial.println(pin);
 
-  switch (rezimRada) {
-    case 0:
-    digitalWrite(crvenaLED, LOW);
-    digitalWrite(zutaLED, LOW);
-    digitalWrite(zelenaLED, LOW);
-    Serial.print("Rezim 0: ISKLJUCENO");
-    break;
-    case 1:
-    digitalWrite(crvenaLED, LOW);
-    digitalWrite(zutaLED, LOW);
-    digitalWrite(zelenaLED, HIGH);
-    Serial.print("Rezim 1: EKO RADA");
-    break;
-    case 2:
-    digitalWrite(crvenaLED, LOW);
-    digitalWrite(zutaLED, HIGH);
-    digitalWrite(zelenaLED, LOW);
-    Serial.print("Rezim 2: POJACANI RAD");
-    break;
-    case 3:
-    digitalWrite(crvenaLED, HIGH);
-    digitalWrite(zutaLED, LOW);
-    digitalWrite(zelenaLED, LOW);
-    Serial.print("Rezim 3: MAKSIMALNO OPTERECENJE");
-    break;
-    default:
-    digitalWrite(crvenaLED, LOW);
-    digitalWrite(zutaLED, LOW);
-    digitalWrite(zelenaLED, LOW);
-    Serial.print("GRESKA: Nepoznat rezim!");
-    break;
+      digitalWrite(pin, HIGH);
+      delay(vrijeme1);
+      digitalWrite(pin, LOW);
+     }
+     for (byte pin = 12; pin >= 10; pin++) {
+      Serial.print("Smjer natag | Aktivni pin:");
+      Serial.println(pin);
+
+      digitalWrite(pin, HIGH);
+      delay(vrijeme1);
+      digitalWrite(pin, LOW);
+
+     }
   }
-  
+  if(stanjeTipkalo2 == LOW){
+    for
+  }
 }
+  
