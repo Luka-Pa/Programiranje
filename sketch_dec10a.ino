@@ -34,21 +34,34 @@ void loop(){
       Serial.println(pin);
 
       digitalWrite(pin, HIGH);
-      delay(vrijeme1);
+      delay(vrijeme2);
       digitalWrite(pin, LOW);
      }
-     for (byte pin = 12; pin >= 10; pin++) {
+     for (byte pin = 12; pin >= 10; pin--) {
       Serial.print("Smjer natag | Aktivni pin:");
       Serial.println(pin);
 
       digitalWrite(pin, HIGH);
-      delay(vrijeme1);
+      delay(vrijeme2);
       digitalWrite(pin, LOW);
 
      }
   }
   if(stanjeTipkalo2 == LOW){
-    for
+    for(byte i = 1; i <= 5; i++) {
+      digitalWrite(crvenaLED, HIGH);
+      digitalWrite(zutaLED, HIGH);
+      Serial.print("Alarm impuls: ");
+      Serial.print(i);
+      Serial.println("/5");
+      delay(vrijeme1);
+
+      digitalWrite(crvenaLED, LOW);
+      digitalWrite(zutaLED, LOW);
+      delay(vrijeme1);
+    }
   }
 }
+  
+
   
